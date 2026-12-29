@@ -1,0 +1,10 @@
+*.o
+*.dll
+*.so
+*.tar.gz
+*.zip
+*.Rcheck/
+.Rproj.user
+.Rhistory
+.RData
+.vscode/

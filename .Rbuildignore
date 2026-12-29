@@ -1,0 +1,8 @@
+^\.git$
+^\.gitignore$
+^\.github$
+^data-raw$
+^cran-comments\.md$
+^.*\.Rproj$
+^\.Rproj\.user$
+^src/.*\.(o|dll|so)$

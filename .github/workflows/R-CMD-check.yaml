@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -36,3 +37,23 @@ jobs:
       - uses: r-lib/actions/check-r-package@v2
         with:
           error-on: '"warning"'
+
+  # memory errors and undefined behaviour in the C++ code, as in the additional checks of CRAN
+  sanitizers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+      - name: Tests with the address and undefined behaviour sanitizers
+        run: |
+          mkdir -p ~/.R
+          echo 'CXXFLAGS = -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined' > ~/.R/Makevars
+          cp ~/.R/Makevars ~/.R/Makevars.san
+          for v in CXX11 CXX14 CXX17 CXX20; do sed "s/^CXXFLAGS/${v}FLAGS/" ~/.R/Makevars.san >> ~/.R/Makevars; done
+          R CMD INSTALL --no-test-load .
+          export ASAN_OPTIONS=detect_leaks=0
+          LD_PRELOAD="$(g++ -print-file-name=libasan.so) $(g++ -print-file-name=libubsan.so)" \
+            Rscript -e 'library(testthat); library(cmpp); test_dir("tests/testthat", reporter = "check", stop_on_failure = TRUE)'

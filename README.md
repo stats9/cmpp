@@ -1,5 +1,17 @@
 # cmpp
 
+<!-- badges: start -->
+[![Ubuntu](https://github.com/stats9/cmpp/actions/workflows/check-ubuntu.yaml/badge.svg)](https://github.com/stats9/cmpp/actions/workflows/check-ubuntu.yaml)
+[![Ubuntu R-devel](https://github.com/stats9/cmpp/actions/workflows/check-ubuntu-devel.yaml/badge.svg)](https://github.com/stats9/cmpp/actions/workflows/check-ubuntu-devel.yaml)
+[![Ubuntu R-oldrel](https://github.com/stats9/cmpp/actions/workflows/check-ubuntu-oldrel.yaml/badge.svg)](https://github.com/stats9/cmpp/actions/workflows/check-ubuntu-oldrel.yaml)
+[![macOS](https://github.com/stats9/cmpp/actions/workflows/check-macos.yaml/badge.svg)](https://github.com/stats9/cmpp/actions/workflows/check-macos.yaml)
+[![Windows](https://github.com/stats9/cmpp/actions/workflows/check-windows.yaml/badge.svg)](https://github.com/stats9/cmpp/actions/workflows/check-windows.yaml)
+[![Sanitizers](https://github.com/stats9/cmpp/actions/workflows/sanitizers.yaml/badge.svg)](https://github.com/stats9/cmpp/actions/workflows/sanitizers.yaml)
+[![CRAN](https://img.shields.io/cran/v/cmpp.svg)](https://CRAN.R-project.org/package=cmpp)
+[![Downloads](https://cranlogs.r-pkg.org/badges/grand-total/cmpp)](https://CRAN.R-project.org/package=cmpp)
+[![License: GPL (>= 2)](https://img.shields.io/badge/license-GPL%20(%3E%3D%202)-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
+<!-- badges: end -->
+
 Direct parametric models of the cumulative incidence functions of two competing risks, estimated together by maximum likelihood
 (Jeong and Fine, 2006, 2007).
 
